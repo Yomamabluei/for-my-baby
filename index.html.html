@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Girlfriend 💕</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./music-shelf-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container">
+        <div class="heart">💗</div>
+        <div class="heart">💖</div>
+        <div class="heart">💝</div>
+        <div class="heart">💕</div>
+        <div class="heart">💓</div>
+        <div class="heart">💗</div>
+        <div class="heart">💖</div>
+        <div class="heart">💝</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="title">For my baby</h1>
+            <p class="subtitle">I love you everyday</p>
+        </header>
+
+        <!-- Love Message Section -->
+        <section class="love-message">
+            <div class="message-card">
+                <h2>my love for you</h2>
+                <p id="loveText">hay nako, calii</p>
+                <button class="love-button" onclick="changeLoveMessage()">Show Another Message</button>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section class="gallery">
+            <h2>Don't be sad, I'll be here for you</h2>
+ 
+            <div class="photo-grid">
+                <div class="photo-placeholder">
+                    <span>I love you</span>
+                </div>
+                <div class="photo-placeholder">
+                    <span>You're so cute</span>
+                </div>
+                <div class="photo-placeholder">
+                    <span>Smile, baby</span>
+                </div>
+                <div class="photo-placeholder">
+                    <span>We so cute together</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Calculator Section -->
+        <section class="love-calculator">
+            <h2>CHECK THIS OUT</h2>
+            <div class="calculator-card">
+                <p>How much do I love you?</p>
+                <div class="love-meter">
+                    <div class="meter-fill" id="loveMeter"></div>
+                </div>
+                <button class="calculate-btn" onclick="calculateLove()">Calculate how much i love you HEHEHE</button>
+                <p id="loveResult" class="love-result"></p>
+            </div>
+        </section>
+
+        <!-- Love Letter Writing Section -->
+        <section class="love-letter-section">
+            <div class="letter-card">
+                <h2>write me a love letter here, mahal ko</h2>
+                <div class="letter-container">
+                    <textarea id="loveLetterInput" class="love-letter-box" placeholder="Write your thoughts about us" maxlength="500"></textarea>
+                    <div class="letter-controls">
+                        <span class="char-count">0/500</span>
+                        <button class="send-letter-btn" onclick="saveLoveLetter()">Send Letter</button>
+                    </div>
+                    <div id="savedLetters" class="saved-letters"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Message Box -->
+        <section class="personal-message-section">
+            <div class="personal-card">
+                <h2>leave me a sweet note baby</h2>
+                <div class="personal-container">
+                    <input type="text" id="personalNoteInput" class="personal-note-box" placeholder="Type a quick message..." maxlength="100">
+                    <button class="send-note-btn" onclick="savePersonalNote()">Send Note</button>
+                    <div id="savedNotes" class="saved-notes"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Message -->
+        <section class="special-message">
+            <div class="special-card">
+                <h2>Just For You</h2>
+                <div class="message-container">
+                    <p id="specialText">Click this</p>
+                    <button class="special-btn" onclick="showSpecialMessage()">I love you</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Countdown Timer -->
+        <section class="countdown">
+            <h2>Our Anniversary Countdown</h2>
+            <div class="countdown-timer">
+                <div class="time-unit">
+                    <span id="days">00</span>
+                    <label>Days</label>
+                </div>
+                <div class="time-unit">
+                    <span id="hours">00</span>
+                    <label>Hours</label>
+                </div>
+                <div class="time-unit">
+                    <span id="minutes">00</span>
+                    <label>Minutes</label>
+                </div>
+                <div class="time-unit">
+                    <span id="seconds">00</span>
+                    <label>Seconds</label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teddy Bear Section -->
+        <section class="teddy-bear-section">
+            <h2>Click the Teddy Bear 🧸</h2>
+            <div class="teddy-bear-container">
+                <div id="teddyBear" class="teddy-emoji" role="img" aria-label="Teddy Bear" tabindex="0">🧸</div>
+                <p id="teddyLetter" class="hidden">Ganda mo, mahal ko, always</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>I love you i appreciate everthing about you.</p>
+            <p>by czar</p>
+        </footer>
+    </div>
+
+    <!-- Background Music Controls -->
+    <div class="music-controls">
+        <button class="music-btn" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+        <button class="volume-btn" onclick="toggleVolume()" title="Toggle Volume">🔊</button>
+        <div class="music-info">
+            <span id="currentSong"></span>
+        </div>
+    </div>
+    
+    <!-- Audio Elements for Background Music -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="Ariana-Grande-Supernatural.mp3" type="audio/mpeg">
+        <source src="G-Eazy-Tumblr-Girls.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Music Playlist Shelf -->
+    <div class="music-shelf" id="musicShelf">
+        <div class="shelf-header">
+            <h3>🎵 Choose Your Song</h3>
+            <button class="close-shelf" onclick="toggleMusicShelf()">×</button>
+        </div>
+        <div class="shelf-content">
+            <div class="song-item" onclick="playSong('Ariana-Grande-Supernatural.mp3')">
+                <span class="song-icon">🌙</span>
+                <span class="song-title">Supernatural - Ariana Grande</span>
+                <span class="song-duration">3:45</span>
+            </div>
+            <div class="song-item" onclick="playSong('G-Eazy-Tumblr-Girls.mp3')">
+                <span class="song-icon">🎶</span>
+                <span class="song-title">Tumblr Girls - G-Eazy</span>
+                <span class="song-duration">3:45</span>
+            </div>
+            <div class="song-item" onclick="playSong('love-ballad.mp3')">
+                <span class="song-icon">🎸</span>
+                <span class="song-title">Love Ballad</span>
+                <span class="song-duration">4:15</span>
+            </div>
+            <div class="song-item" onclick="playSong('acoustic-love.mp3')">
+                <span class="song-icon">🎤</span>
+                <span class="song-title">Acoustic Love</span>
+                <span class="song-duration">3:20</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Love Emoji -->
+    <div class="love-emoji-container">
+        <div class="love-emoji" id="loveEmoji" onclick="animateLoveEmoji()">💕</div>
+        <div class="emoji-message" id="emojiMessage">Click me! 💖</div>
+    </div>
+
+
+    <!-- Music Shelf Toggle Button -->
+    <button class="shelf-toggle" onclick="toggleMusicShelf()" title="Choose Music">🎼</button>
+
+    <script src="./script.js"></script>
+</body>
+</html>
